@@ -14,13 +14,14 @@ int main(int argc, char* argv[])
   g_argv = argv;
 
   fitness F;
-  F.N = 1e5;
-  F.Tage = 100;
-  F.T = 20.05 * F.Tage;
+  F.N = 1e3;
+  F.Tage = 60;
+  F.T = 30.0 * F.Tage;
   F.G = graphdir(topologydir{pkregular{10}, pkpoisson{10}}, F.N);
-  F.wrdist = distribution(distbeta(1.0, 1.5));
+  //F.wrdist = distribution(distlognormal(1.0, 0.1));
+  F.wrdist = distribution(distbeta(1.0, 3.5));
   F.wbdist = distribution(distdelta(1.0));
-  F.wpdist = distribution(distdelta(0.24));
+  F.wpdist = distribution(distdelta(0.602));  // 0.285, 0.482, 0.602
   F.gillespie(); 
   //F.print_popularity();
   //F.print_si();

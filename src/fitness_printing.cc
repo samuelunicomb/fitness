@@ -9,7 +9,10 @@ using namespace std;
 void fitness::sanitycheck()
 {
   unsigned int abundance = 0;
-  for(auto it : memes) abundance += it.second.abundance;
+  for(auto it : memes){
+    //assert(it.second.abundance > 0);  // TODO need to uncomment this
+    abundance += it.second.abundance;
+  }
 
   assert(G.top.netsize == int(abundance));
   assert(G.top.netsize == int(nodeevents.size()));
@@ -25,7 +28,7 @@ void fitness::strajcheck()
 
   set<memedatasorted>::reverse_iterator sit;
   sit = smax.rbegin();
-  int count = 20;
+  int count = 20;  // TODO this should be 100 or so in big experiments
   cout << t << " ";
   for(int i = 0; i < count; ++i){
     if(sit != smax.rend()){
