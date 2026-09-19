@@ -27,7 +27,7 @@ void fitness::gillespie_urn()
     type = (*nodeevents.begin()).type;
 
     while(tage < t && ageevents.size() > 0){
-      agedist[memes[uage].popularity] += 1;
+      popularitydist[memes[uage].popularity] += 1;
       ageevents.erase(ageeventsdic[uage]);
       ageeventsdic.erase(uage);
       uage = (*ageevents.begin()).u;
@@ -48,7 +48,7 @@ void fitness::gillespie_urn()
       // TODO following snippet is identical to that below, refactor
       if(memes[screen[u]].abundance == 1){
         if(ageeventsdic.find(screen[u]) != ageeventsdic.end()){
-          agedist[memes[screen[u]].popularity] += 1;
+          popularitydist[memes[screen[u]].popularity] += 1;
           ageevents.erase(ageeventsdic[screen[u]]);
           ageeventsdic.erase(screen[u]);
           uage = (*ageevents.begin()).u;
@@ -86,7 +86,7 @@ void fitness::gillespie_urn()
         // TODO following snippet is identical to that above, refactor
         if(memes[screen[v]].abundance == 1){
           if(ageeventsdic.find(screen[v]) != ageeventsdic.end()){
-            agedist[memes[screen[v]].popularity] += 1;
+            popularitydist[memes[screen[v]].popularity] += 1;
             ageevents.erase(ageeventsdic[screen[v]]);
             ageeventsdic.erase(screen[v]);
             uage = (*ageevents.begin()).u;

@@ -22,14 +22,18 @@ void fitness::sanitycheck()
 
 void fitness::strajcheck()
 {
+  // Constructor of memedatasorted takes meme id, abundance, and fitness wr.
+  // Recall that you're sorting by abundance.
   set<memedatasorted> smax;
   for(auto it : memes)
     smax.insert(memedatasorted(it.first, it.second.abundance, it.second.wr));
 
   set<memedatasorted>::reverse_iterator sit;
-  sit = smax.rbegin();
-  int count = 20;  // TODO this should be 100 or so in big experiments
+  int count = 50;  // TODO this should be 100 or so in big experiments
   cout << t << " ";
+
+  // abundance
+  sit = smax.rbegin();
   for(int i = 0; i < count; ++i){
     if(sit != smax.rend()){
       cout << sit->abundance << " ";
@@ -39,6 +43,7 @@ void fitness::strajcheck()
     }
   }
 
+  // meme id
   sit = smax.rbegin();
   for(int i = 0; i < count; ++i){
     if(sit != smax.rend()){
@@ -49,6 +54,7 @@ void fitness::strajcheck()
     }
   }
 
+  // fitness, wr
   sit = smax.rbegin();
   for(int i = 0; i < count; ++i){
     if(sit != smax.rend()){
@@ -58,35 +64,8 @@ void fitness::strajcheck()
       cout << 0 << " "; 
     }
   }
+  cout << "ab_ ";
   cout << endl;
-
-  //multiset<int> smax;
-  //for(auto it : memes)
-  //  smax.insert(it.second.abundance);
-
-  //multiset<int>::reverse_iterator sit;
-  //sit = smax.rbegin();
-  //cout << t << " ";
-  //for(int i = 0; i < 20; ++i){
-  //  if(sit != smax.rend()){
-  //    cout << *sit << " ";
-  //    ++sit;
-  //  }else{
-  //    cout << 0 << " ";
-  //  }
-  //}
-  //cout << "abundances ";
-  //cout << "N" << N << " ";
-  //cout << endl;
-
-
-  //for(auto it : memes){
-  //  double rho = it.second.abundance / double(G.top.netsize);
-  //  if(rho > 0.1){
-  //    straj[it.first].rho.push_back(vector<double>{t, rho});
-  //    straj[it.first].w = int(100 * it.second.wr);
-  //  }
-  //}
 }
 
 
@@ -115,14 +94,14 @@ void fitness::print_popularity(map<int, int> dist, int flag)
 
 void fitness::print_popularity()
 {
-  agedist.erase(0);
+  popularitydist.erase(0);
 
   long long int norm = 0;
-  for(auto it : agedist) norm += it.second;
+  for(auto it : popularitydist) norm += it.second;
 
   map<int, double> popularitycdf;
   double dummy = 0;
-  for(auto it : agedist){
+  for(auto it : popularitydist){
     popularitycdf[it.first] = dummy / norm;
     dummy += it.second;
   }
@@ -130,8 +109,56 @@ void fitness::print_popularity()
   for(auto it : popularitycdf){
     cout << it.first << " ";
     cout << 1 - it.second << " ";
+    cout << "pop_ ";
     for(unsigned int i = 0; i < printargs.size(); ++i)
       cout << "arg" << i << " " << printargs[i] << "_ ";
+    cout << endl;
+  }
+}
+
+
+void fitness::print_lifetime()
+{
+  lifetimedist.erase(0);
+
+  long long int norm = 0;
+  for(auto it : lifetimedist) norm += it.second;
+
+  map<int, double> lifetimecdf;
+  double dummy = 0;
+  for(auto it : lifetimedist){
+    lifetimecdf[it.first] = dummy / norm;
+    dummy += it.second;
+  }
+
+  for(auto it : lifetimecdf){
+    cout << it.first / ltscale << " ";
+    cout << 1 - it.second << " ";
+    cout << "life_ ";
+    for(unsigned int i = 0; i < printargs.size(); ++i)
+      cout << "arg" << i << " " << printargs[i] << "_ ";
+    cout << endl;
+  }
+}
+
+
+void fitness::print_lifetimep()
+{
+  for(auto it : lifetimepdist){
+    double T = it.first / ltscale;
+    map<int, int> kdist = it.second;
+
+    double kmean = 0;
+    int norm = 0;
+    for(auto jt : kdist){
+      kmean += jt.first * jt.second;
+      norm += jt.second;
+    }
+    kmean /= norm;
+
+    cout << T << " ";
+    cout << kmean << " ";
+    cout << "lifep_ ";
     cout << endl;
   }
 }

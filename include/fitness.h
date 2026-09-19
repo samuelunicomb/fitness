@@ -136,12 +136,18 @@ class fitness
     memedata samplememepars(const double&);
     event sampletimes(const unsigned int &, const double &);
 
-		map<int, int> agedist;  // popularity distribution at Tage
+		map<int, int> popularitydist;  // popularity distribution at Tage
+
+    double ltscale;  // scaling coefficient for lifetime measurement
+		map<int, int> lifetimedist;  // lifetime distribution
+		map<int, map<int, int>> lifetimepdist;  // popularity distribution at lifetime
 
 		vector<int> printargs;  // integer flags for printing
 
     void print_popularity(map<int, int>, int);
     void print_popularity();
+    void print_lifetime();
+    void print_lifetimep();
     void print_abundance();
     void print_si();
     void print_straj();
