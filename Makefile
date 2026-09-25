@@ -10,12 +10,11 @@ BUILDTREE := $(patsubst $(SRCDIR)/%,$(BUILDDIR)/%,$(SRCTREE)/%)
 SOURCES := $(shell find $(SRCDIR) \! -path '*/\.*' -type f -name "*.$(SRCEXT)")
 OBJECTS := $(patsubst $(SRCDIR)/%,$(BUILDDIR)/%,$(SOURCES:.$(SRCEXT)=.o))
 CXXFLAGS = -Wall -g -O3 -ferror-limit=3 -Wno-unused-variable -Wno-unused-function
-INC := -I${HOME}/.gmp/include -I${HOME}/.mpfr/include -I${HOME} -Iinclude
-LIB := -L${HOME}/.mpfr/lib -lmpfr -L${HOME}/.gmp/lib -lgmp
+INC := -Iinclude
 
 TARCMD := tar --exclude='*.swp' -cf
 TARNAME := fitness_$(shell date "+%Y-%m-%d-%H%M").tar
-TARFILES := Makefile src include
+TARFILES := Makefile src include README*
 
 $(TARGET): $(OBJECTS)
 	@echo " Linking..."

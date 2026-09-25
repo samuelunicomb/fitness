@@ -5,8 +5,8 @@
 #include <map>
 #include <set>
 
-#include <gmp.h>
-#include <mpfr.h>
+//#include <gmp.h>
+//#include <mpfr.h>
 
 using namespace std;
 
