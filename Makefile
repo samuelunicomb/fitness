@@ -18,7 +18,7 @@ TARFILES := Makefile src include README*
 
 $(TARGET): $(OBJECTS)
 	@echo " Linking..."
-	@echo " $(CXX) $^ -o $(TARGET) $(LIB)"; $(CXX) $^ -o $(TARGET) $(LIB)
+	@echo " $(CXX) $^ -o $(TARGET)"; $(CXX) $^ -o $(TARGET)
 
 $(BUILDDIR)/%.o: $(SRCDIR)/%.$(SRCEXT)
 	@echo $(BUILDTREE) | xargs mkdir -p

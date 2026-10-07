@@ -6,6 +6,7 @@ struct memedata{
   unsigned int abundance;   // number of screens the meme is on
   double birthtime;         // time of birth
   double wp, wr, wb;        // fitness type; post, repost, breadth
+  bool fittest;             // is the fittest type in the discretised case
 
   // TODO not sure how long this will be here
   //unsigned int progeny;

@@ -106,6 +106,7 @@ class fitness
 		unsigned long long int count;  // gillespie counter
 
     distribution wrdist, wpdist, wbdist;  // distributions of rates wr, wp and wb
+    int Mdiscrete;  // number of discretisation classes
 
     map<unsigned long long int, memedata> memes;
     set<event> nodeevents, ageevents;
@@ -136,17 +137,33 @@ class fitness
     memedata samplememepars(const double&);
     event sampletimes(const unsigned int &, const double &);
 
+    double weps;  // sets fittest memes that get a popularity dist, w > 1 - eps
+    int wcount;  // sets number of sets of fitness that get a popularity dist
+    vector<double> wclasses;
+    // the following vectors are of size wcount
+    vector<map<int, int>> popularities, popularitiesb, lifetimes, lifetimesb;
+
 		map<int, int> popularitydist;  // popularity distribution at Tage
+		//map<int, int> popularitydistM;
+		//map<int, int> popularitydistO;
 
     double ltscale;  // scaling coefficient for lifetime measurement
 		map<int, int> lifetimedist;  // lifetime distribution
+		//map<int, int> lifetimedistM;
+		//map<int, int> lifetimedistO;
 		map<int, map<int, int>> lifetimepdist;  // popularity distribution at lifetime
 
 		vector<int> printargs;  // integer flags for printing
 
-    void print_popularity(map<int, int>, int);
-    void print_popularity();
-    void print_lifetime();
+    void print_popularities();
+    void print_lifetimes();
+    //void print_popularity(map<int, int>, int);
+    //void print_popularity();
+    //void print_popularityM();
+    //void print_popularityO();
+    //void print_lifetime();
+    //void print_lifetimeM();
+    //void print_lifetimeO();
     void print_lifetimep();
     void print_abundance();
     void print_si();

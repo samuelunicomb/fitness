@@ -54,6 +54,8 @@ void fitness::strajcheck()
     }
   }
 
+	// TODO print mean abundance! why not?!
+
   // fitness, wr
   sit = smax.rbegin();
   for(int i = 0; i < count; ++i){
@@ -69,77 +71,248 @@ void fitness::strajcheck()
 }
 
 
-void fitness::print_popularity(map<int, int> dist, int flag)
+void fitness::print_popularities()
 {
-  dist.erase(0);
+	// cumulative popularities
+	for(int i = 0; i < popularities.size(); ++i){
+		map<int, int> kdist = popularities[i];
 
-  int norm = 0;
-  for(auto it : dist) norm += it.second;
+		kdist.erase(0);  // due to initial configuration
 
-  map<int, double> popularitycdf;
-  double dummy = 0;
-  for(auto it : dist){
-    popularitycdf[it.first] = dummy / norm;
-    dummy += it.second;
-  }
+		long long int norm = 0;
+		double mean = 0;
+		for(auto it : kdist){
+			norm += it.second;
+			mean += it.first * it.second;
+		}
+		mean /= norm;
 
-  for(auto it : popularitycdf){
-    cout << it.first << " ";
-    cout << 1 - it.second << " ";
-    cout << "flag" << flag << " ";
-    cout << endl;
-  }
+		map<int, double> kcdf;
+		double dummy = 0;
+		for(auto it : kdist){
+			kcdf[it.first] = dummy / norm;
+			dummy += it.second;
+		}
+
+		cout << mean << " popmean_" << i << "_" << endl;
+
+		for(auto it : kcdf)
+			cout << it.first << " " << 1 - it.second << " pop_" << i << "_\n";
+	}
+
+	// binned popularities
+	for(int i = 0; i < popularitiesb.size(); ++i){
+		map<int, int> kdist = popularitiesb[i];
+
+		kdist.erase(0);  // due to initial configuration
+
+		long long int norm = 0;
+		double mean = 0;
+		for(auto it : kdist){
+			norm += it.second;
+			mean += it.first * it.second;
+		}
+		mean /= norm;
+
+		map<int, double> kcdf;
+		double dummy = 0;
+		for(auto it : kdist){
+			kcdf[it.first] = dummy / norm;
+			dummy += it.second;
+		}
+
+		cout << mean << " popmeanb_" << i << "_" << endl;
+
+		for(auto it : kcdf)
+			cout << it.first << " " << 1 - it.second << " popb_" << i << "_\n";
+	}
 }
 
 
-void fitness::print_popularity()
+//void fitness::print_popularity()
+//{
+//  popularitydist.erase(0);
+//
+//  long long int norm = 0;
+//  double mean = 0;
+//  for(auto it : popularitydist){
+//    norm += it.second;
+//    mean += it.first * it.second;
+//  }
+//  mean /= norm;
+//
+//  map<int, double> popularitycdf;
+//  double dummy = 0;
+//  for(auto it : popularitydist){
+//    popularitycdf[it.first] = dummy / norm;
+//    dummy += it.second;
+//  }
+//
+//  cout << mean << " popmean_" << endl;
+//
+//  for(auto it : popularitycdf){
+//    cout << it.first << " ";
+//    cout << 1 - it.second << " ";
+//    cout << "pop_ ";
+//    for(unsigned int i = 0; i < printargs.size(); ++i)
+//      cout << "arg" << i << " " << printargs[i] << "_ ";
+//    cout << endl;
+//  }
+//}
+
+
+void fitness::print_lifetimes()
 {
-  popularitydist.erase(0);
+	// cumulative lifetimes
+	for(int i = 0; i < lifetimes.size(); ++i){
+		map<int, int> tdist = lifetimes[i];
 
-  long long int norm = 0;
-  for(auto it : popularitydist) norm += it.second;
+		tdist.erase(0);
 
-  map<int, double> popularitycdf;
-  double dummy = 0;
-  for(auto it : popularitydist){
-    popularitycdf[it.first] = dummy / norm;
-    dummy += it.second;
-  }
+		long long int norm = 0;
+		double mean = 0;
+		for(auto it : tdist){
+			norm += it.second;
+			mean += it.first * it.second;
+		}
+		mean /= norm;
 
-  for(auto it : popularitycdf){
-    cout << it.first << " ";
-    cout << 1 - it.second << " ";
-    cout << "pop_ ";
-    for(unsigned int i = 0; i < printargs.size(); ++i)
-      cout << "arg" << i << " " << printargs[i] << "_ ";
-    cout << endl;
-  }
+		map<int, double> tcdf;
+		double dummy = 0;
+		for(auto it : tdist){
+			tcdf[it.first] = dummy / norm;
+			dummy += it.second;
+		}
+
+		cout << mean << " lifemean_" << i << "_" << endl;
+
+		for(auto it : tcdf)
+			cout << it.first / ltscale << " " << 1 - it.second << " life_" << i << "_\n";
+	}
+
+	// binned lifetimes
+	for(int i = 0; i < lifetimesb.size(); ++i){
+		map<int, int> tdist = lifetimesb[i];
+
+		tdist.erase(0);
+
+		long long int norm = 0;
+		double mean = 0;
+		for(auto it : tdist){
+			norm += it.second;
+			mean += it.first * it.second;
+		}
+		mean /= norm;
+
+		map<int, double> tcdf;
+		double dummy = 0;
+		for(auto it : tdist){
+			tcdf[it.first] = dummy / norm;
+			dummy += it.second;
+		}
+
+		cout << mean << " lifemeanb_" << i << "_" << endl;
+
+		for(auto it : tcdf)
+			cout << it.first / ltscale << " " << 1 - it.second << " lifeb_" << i << "_\n";
+	}
 }
 
 
-void fitness::print_lifetime()
-{
-  lifetimedist.erase(0);
+//void fitness::print_lifetime()
+//{
+//  lifetimedist.erase(0);
+//
+//  long long int norm = 0;
+//  double mean = 0;
+//  for(auto it : lifetimedist){
+//    norm += it.second;
+//    mean += it.first * it.second;
+//  }
+//  mean /= norm; // TODO check if norm > 0
+//
+//  map<int, double> lifetimecdf;
+//  double dummy = 0;
+//  for(auto it : lifetimedist){
+//    lifetimecdf[it.first] = dummy / norm;
+//    dummy += it.second;
+//  }
+//
+//  cout << mean << " lifemean_" << endl;
+//
+//  for(auto it : lifetimecdf){
+//    cout << it.first / ltscale << " ";
+//    cout << 1 - it.second << " ";
+//    cout << "life_ ";
+//    for(unsigned int i = 0; i < printargs.size(); ++i)
+//      cout << "arg" << i << " " << printargs[i] << "_ ";
+//    cout << endl;
+//  }
+//}
 
-  long long int norm = 0;
-  for(auto it : lifetimedist) norm += it.second;
 
-  map<int, double> lifetimecdf;
-  double dummy = 0;
-  for(auto it : lifetimedist){
-    lifetimecdf[it.first] = dummy / norm;
-    dummy += it.second;
-  }
-
-  for(auto it : lifetimecdf){
-    cout << it.first / ltscale << " ";
-    cout << 1 - it.second << " ";
-    cout << "life_ ";
-    for(unsigned int i = 0; i < printargs.size(); ++i)
-      cout << "arg" << i << " " << printargs[i] << "_ ";
-    cout << endl;
-  }
-}
+//void fitness::print_lifetimeO()
+//{
+//  lifetimedistO.erase(0);
+//
+//  long long int norm = 0;
+//  double mean = 0;
+//  for(auto it : lifetimedistO){
+//    norm += it.second;
+//    mean += it.first * it.second;
+//  }
+//  mean /= norm;
+//
+//  map<int, double> lifetimecdf;
+//  double dummy = 0;
+//  for(auto it : lifetimedistO){
+//    lifetimecdf[it.first] = dummy / norm;
+//    dummy += it.second;
+//  }
+//
+//  cout << mean << " lifeOmean_" << endl;
+//
+//  for(auto it : lifetimecdf){
+//    cout << it.first / ltscale << " ";
+//    cout << 1 - it.second << " ";
+//    cout << "lifeO_ ";
+//    for(unsigned int i = 0; i < printargs.size(); ++i)
+//      cout << "arg" << i << " " << printargs[i] << "_ ";
+//    cout << endl;
+//  }
+//}
+//
+//
+//void fitness::print_lifetimeM()
+//{
+//  lifetimedistM.erase(0);
+//
+//  long long int norm = 0;
+//  double mean = 0;
+//  for(auto it : lifetimedistM){
+//    norm += it.second;
+//    mean += it.first * it.second;
+//  }
+//  mean /= norm;
+//
+//  map<int, double> lifetimecdf;
+//  double dummy = 0;
+//  for(auto it : lifetimedistM){
+//    lifetimecdf[it.first] = dummy / norm;
+//    dummy += it.second;
+//  }
+//
+//  cout << mean << " lifeMmean_" << endl;
+//
+//  for(auto it : lifetimecdf){
+//    cout << it.first / ltscale << " ";
+//    cout << 1 - it.second << " ";
+//    cout << "lifeM_ ";
+//    for(unsigned int i = 0; i < printargs.size(); ++i)
+//      cout << "arg" << i << " " << printargs[i] << "_ ";
+//    cout << endl;
+//  }
+//}
 
 
 void fitness::print_lifetimep()
