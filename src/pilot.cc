@@ -14,24 +14,19 @@ int main(int argc, char* argv[])
   g_argv = argv;
 
   fitness F;
-  F.N = 2e4;
-  F.Tage = 1000;
-  F.T = 2 * F.Tage;
+  F.N = 1e4;
+  F.Tage = 2000;
+  F.T = 1 * F.Tage;
   F.G = graphdir(topologydir{pkregular{10}, pkpoisson{10}}, F.N);
   F.wrdist = distribution(distbeta(1.0, 1.5));
   F.wbdist = distribution(distdelta(1.0));
-  F.wpdist = distribution(distdelta(0.29));
+  F.wpdist = distribution(distdelta(0.5));
+  F.wrp = 0.999;
+  F.wrc = 1e-2;
   F.gillespie(); 
   F.print_popularities();
   F.print_lifetimes();
-
-  //F.print_popularity();
-  //F.print_popularityM();
-  //F.print_popularityO();
-  //F.print_lifetime();
-  //F.print_lifetimeM();
-  //F.print_lifetimeO();
-  //F.print_lifetimep();
+  F.print_sdists();
 
   //// used to compute Fig. 24
   //for(double wp = 0.01; wp < 0.8; wp += 0.04){

@@ -11,7 +11,8 @@ void fitness::memebirth(int u)
   unsigned long long int memeid = memes.rbegin()->first + 1;
   screen[u] = memeid;
   assert(memes.find(memeid) == memes.end());
-  memes[memeid] = samplememepars(t);
+  //memes[memeid] = samplememepars(t);
+  memes[memeid] = samplememepars(t, u);
   ageeventsdic[memeid] = event{memeid, t + Tage};
   ageevents.insert(ageeventsdic[memeid]);
 }
@@ -65,7 +66,7 @@ void fitness::memedeath(int u)
 		++lifetimes[i][int(ltscale * (t - memes[memeid].birthtime))];
     ++i;
   }
-	++lifetimesb[i - 1][int(ltscale * (t - memes[memeid].birthtime))];
+	//++lifetimesb[i - 1][int(ltscale * (t - memes[memeid].birthtime))];
 
 	// If there's still an age event scheduled, in which case its age of death is less than Tage,
   // you can go ahead and record its popularity at Tage. This is because
@@ -78,7 +79,7 @@ void fitness::memedeath(int u)
 			++popularities[i][memes[memeid].popularity];
 			++i;
 		}
-		++popularitiesb[i - 1][memes[memeid].popularity];
+		//++popularitiesb[i - 1][memes[memeid].popularity];
 
     ageevents.erase(ageeventsdic[memeid]);
     ageeventsdic.erase(memeid);
@@ -115,7 +116,7 @@ void fitness::gillespie()
 
   count = 0;
 
-  while(t < T){
+  while(t < -T){
     u = (*nodeevents.begin()).u;
     t = (*nodeevents.begin()).t;
     type = (*nodeevents.begin()).type;
@@ -123,13 +124,12 @@ void fitness::gillespie()
     while(tage < t && ageevents.size() > 0){
       //assert(memes.find(uage) != memes.end());  // TODO need to uncomment this assert
       // if the meme is still alive at tage
-      //popularitydist[memes[uage].popularity] += 1;
 			int i = 0;
 			while(memes[uage].wr > wclasses[i]){
 				++popularities[i][memes[uage].popularity];
 				++i;
 			}
-			++popularitiesb[i - 1][memes[uage].popularity];
+			//++popularitiesb[i - 1][memes[uage].popularity];
 
       ageevents.erase(ageeventsdic[uage]);
       ageeventsdic.erase(uage);

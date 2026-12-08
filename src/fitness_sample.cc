@@ -14,12 +14,22 @@ memedata fitness::samplememepars(const double &t)
   m.wr = wrdist.sample();
   m.wb = wbdist.sample();
 
-  //Mdiscrete = 100;
-  //m.fittest = false;
-  //if(m.wr > (Mdiscrete - 1) / double(Mdiscrete)) m.fittest = true;
-  //m.wr = int(Mdiscrete * m.wr) / double(Mdiscrete);
+  if(udist(gen) < wrp) m.wr = wrc;
 
-  // TODO say which fitness bin the meme belongs to
+  return m;
+}
+
+memedata fitness::samplememepars(const double &t, const int &u)
+{
+  memedata m;
+  m.popularity = 0;
+  m.abundance = 1;
+  m.birthtime = t;
+  m.wp = wpdist.sample();
+  m.wr = wrdist.sample();
+  m.wb = wbdist.sample();
+
+  if(bot[u]) m.wr = wrc; 
 
   return m;
 }
