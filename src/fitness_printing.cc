@@ -24,7 +24,8 @@ void fitness::sanitycheck()
     sdist[int(scount * it.second.wr)] += it.second.abundance / double(N);
 
     int i = 0;
-    while(it.second.wr > wclasses[i]){
+    while(it.second.wr > wrdist.classes[i]){
+      //cout << i << " " << sdistlog.size() << endl;
       sdistlog[i] += it.second.abundance / double(N);
       ++i;
     }
@@ -425,8 +426,8 @@ void fitness::print_sdists()
     cout << endl;
   }
 
-  for(unsigned int i = 0; i < wclasses.size(); ++i){
-    cout << wclasses[i] << " ";
+  for(unsigned int i = 0; i < wrdist.classes.size(); ++i){
+    cout << wrdist.classes[i] << " ";
     cout << sdistlog[i] / snorm << " ";
     cout << "sdistlog_ ";
     cout << endl;

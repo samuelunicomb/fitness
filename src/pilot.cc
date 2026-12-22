@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 
 #include "variables.h"
 
@@ -15,37 +16,50 @@ int main(int argc, char* argv[])
 
   fitness F;
   F.N = 1e4;
-  F.Tage = 2000;
+  F.Tage = 1000;
   F.T = 1 * F.Tage;
   F.G = graphdir(topologydir{pkregular{10}, pkpoisson{10}}, F.N);
-  F.wrdist = distribution(distbeta(1.0, 1.5));
+  //F.wrdist = distribution(distbeta(1.0, 1.5));
+  //F.wrdist = distribution(distlognormal(1.0, 0.07));
+  F.wrdist = distribution(distexponential(0.027));
   F.wbdist = distribution(distdelta(1.0));
-  F.wpdist = distribution(distdelta(0.5));
-  F.wrp = 0.999;
-  F.wrc = 1e-2;
+  F.wpdist = distribution(distdelta(0.3));
+  F.wrp = 0.0;
+  F.wrc = 0.1;
   F.gillespie(); 
   F.print_popularities();
   F.print_lifetimes();
   F.print_sdists();
 
-  //// used to compute Fig. 24
-  //for(double wp = 0.01; wp < 0.8; wp += 0.04){
-  //  fitness F;
-  //  F.N = 1e4;
-  //  F.Tage = 20;
-  //  F.T = 2.01 * F.Tage;
-  //  F.G = graphdir(topologydir{pkregular{10}, pkpoisson{10}}, F.N);
-  //  double wrmean = 1 - wp;
-  //  double Deltar = 1.0 * wrmean;  // 0, 0.2, ..., 1
-  //  int tmpflag = Deltar == 0.0 ? 0 : 1;
-  //  F.wrmaxtmp = (int(100 * (wrmean + Deltar - tmpflag * 1e-6)) / 100.0);
-  //  F.wrdist = distribution(distuniform(wrmean - Deltar, wrmean + Deltar));
-  //  F.wbdist = distribution(distdelta(1.0));
-  //  F.wpdist = distribution(distdelta(1 - wrmean));
-  //  F.gillespie(); 
-  //  cout << wp << " ";
-  //  cout << F.xi << " ";
-  //  cout << 1.0 / (1 - F.xi) / (1 - F.xi) << " ";
+  //int res = 1000;
+  //map<int, int> h;
+  //int n = 1e6;
+  //for(int i = 0; i < n; ++i){
+  //  h[int(res * F.wrdist.sample())] += 1;
+  //}
+
+  //for(auto it : h){
+  //  cout << it.first / double(res) << " ";
+  //  cout << res * it.second / double(n) << " ";
+  //  cout << "exp ";
+  //  cout << endl;
+  //}
+
+  //double lnmean = 1;
+  //double lnsdv = 0.07;
+  //double nmean = log(lnmean * lnmean / sqrt(lnmean * lnmean + lnsdv * lnsdv));
+  //double nsdv = sqrt(log(1 + lnsdv * lnsdv / (lnmean * lnmean)));
+  //for(double w = 0.5; w < 1.5; w += 0.01){
+  //  cout << w << " ";
+  //  cout << (1 / (sqrt(2 * 3.14159) * w * nsdv)) * exp(-pow(log(w) - nmean, 2) / (2 * nsdv * nsdv)) << " ";
+  //  cout << "theory ";
+  //  cout << endl;
+  //}
+
+  //for(double w = 0; w < 0.5; w += 0.01){
+  //  cout << w << " ";
+  //  cout << (1 / ctmp) * exp(-w / ctmp) << " ";
+  //  cout << "theory ";
   //  cout << endl;
   //}
 
