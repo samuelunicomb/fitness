@@ -20,27 +20,22 @@ void fitness::initialiserun()
   int wcount = 18;
   double weps = 1e-6;
   wrdist.bins(wcount, weps);
-  popularities = vector<map<int, int>>(wcount + 1);
-  lifetimes = vector<map<int, int>>(wcount + 1);
-
-  popularitydist = map<int, int>{};
-
+  popularities = vector<map<unsigned long int, unsigned long int>>(wcount + 1);
+  lifetimes = vector<map<unsigned long int, unsigned long int>>(wcount + 1);
   ltscale = 1.0;
-  lifetimedist = map<int, int>{};
-  lifetimepdist = map<int, map<int, int>>{};
 
-  for(int i = 0; i < N; ++i){
-    memes[(unsigned int)i] = samplememepars(0);
-    screen[i] = (unsigned int)i;
-    nodeeventsdic[i] = sampletimes((unsigned int)i, 0);
+  for(unsigned int i = 0; i < N; ++i){
+    memes[i] = samplememepars(0);
+    screen[i] = i;
+    nodeeventsdic[i] = sampletimes(i, 0);
     nodeevents.insert(nodeeventsdic[i]);
-    ageeventsdic[(unsigned int)i] = event{(unsigned int)i, Tage};
-    ageevents.insert(ageeventsdic[(unsigned int)i]);
+    ageeventsdic[i] = event{i, Tage};
+    ageevents.insert(ageeventsdic[i]);
   }
   availablememeids = set<unsigned int>{};
 
   bot = vector<int>(N, 0);
-  for(int i = 0; i < N; ++i){
+  for(unsigned int i = 0; i < N; ++i){
     if(udist(gen) < wrp)
       bot[i] = 1;
   }

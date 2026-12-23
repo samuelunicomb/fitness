@@ -90,6 +90,7 @@ class distribution
         case(Dist::exponential):
           return edist(gen);
       }
+      return 1;
     }
 
     // Returns distribution parameters, might be redundant now that
@@ -204,7 +205,7 @@ class fitness
 		unsigned long long int count;  // gillespie counter, will overflow but harmlessly
 
     distribution wrdist, wpdist, wbdist;  // distributions of rates wr, wp and wb
-    int Mdiscrete;  // number of discretisation classes
+    //int Mdiscrete;  // number of discretisation classes
     double wrp, wrc; // bernouilli variables for wr distribution
 
     map<unsigned int, memedata> memes;
@@ -238,27 +239,16 @@ class fitness
     memedata samplememepars(const double&, const int&);
     event sampletimes(const unsigned int &, const double &);
 
-    // TODO doing all this in fitness.h bins() function
-    //double weps;  // sets fittest memes that get a popularity dist, w > 1 - eps
-    //int wcount;  // sets number of sets of fitness that get a popularity dist
-    //vector<double> wclasses;
-    vector<map<int, int>> popularities, lifetimes;  // vectors of size wcount
-    vector<double> sdist, sdistlog;  // has dimension scount and wcount + 1
+    // Size of these vectors determined by count in distribution::bins()
+    vector<map<unsigned long int, unsigned long int>> popularities, lifetimes;  
+    vector<double> sdist, sdistlog;
     int scount, snorm;
-
-		map<int, int> popularitydist;  // popularity distribution at Tage
-
     double ltscale;  // scaling coefficient for lifetime measurement
-		map<int, int> lifetimedist;  // lifetime distribution
-		map<int, map<int, int>> lifetimepdist;  // popularity distribution at lifetime
 
 		vector<int> printargs;  // integer flags for printing
 
     void print_popularities();
     void print_lifetimes();
-    void print_lifetimep();
-    void print_abundance();
-    void print_si();
     void print_straj();
     void print_sdists();
 };

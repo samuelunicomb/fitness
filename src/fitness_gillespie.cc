@@ -104,7 +104,7 @@ void fitness::gillespie()
       tage = (*ageevents.begin()).t;
     }
 
-    if(count % int(1 * N) == 0){
+    if(count % int(10 * N) == 0){
       fprintf(stderr, "    %8.3f / %6.0f      \r", t, T);
       sanitycheck();
       //strajcheck();
